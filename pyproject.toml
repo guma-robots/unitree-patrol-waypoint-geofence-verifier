@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "unitree-patrol-waypoint-geofence-verifier"
+version = "1.0.0"
+description = "Zero-dependency Python 2D/3D patrol waypoint, polygon geofence exclusion, slope/step grade & return-to-home battery verifier for Unitree Go2/B2/B2-W."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [
+  { name = "GUMA Robots Engineering", email = "opensource@lllrobots.com" }
+]
+keywords = ["unitree", "unitree-b2", "unitree-go2", "b2-w", "patrol", "geofence", "waypoints", "robotics", "nav2"]
+classifiers = [
+  "Development Status :: 5 - Production/Stable",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering",
+]
+
+[project.scripts]
+unitree-geofence-verify = "unitree_geofence_verifier.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

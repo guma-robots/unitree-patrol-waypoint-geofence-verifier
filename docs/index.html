@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Unitree Patrol Waypoint &amp; Geofence Verifier — GUMA Robots</title>
+  <meta name="description" content="Zero-dependency Python 2D/3D patrol waypoint, polygon keep-out geofence intersection, slope/step climb cap, and RTH battery verifier for Unitree Go2, B2, and B2-W." />
+  <style>
+    :root { --bg: #0b1120; --card: #111a2e; --ink: #e2e8f0; --muted: #94a3b8; --accent: #38bdf8; --border: #1e293b; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--ink); line-height: 1.65; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 48px 20px; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.14); color: var(--accent); font-size: 13px; font-weight: 600; }
+    h1 { font-size: 2rem; margin: 14px 0 12px; }
+    p.lead { color: var(--muted); font-size: 1.06rem; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 24px 0; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .card h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--accent); }
+    pre { background: #060a14; border: 1px solid var(--border); border-radius: 10px; padding: 16px; overflow-x: auto; font-size: 0.9rem; color: #cbd5e1; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .btn { padding: 10px 16px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); font-weight: 600; }
+    .btn.primary { background: var(--accent); color: #06121e; border-color: var(--accent); }
+    footer { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--border); color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <span class="badge">MIT Open Source · Python 3.9+ Stdlib Only · 12/12 Tests</span>
+    <h1>Unitree Patrol Waypoint &amp; Geofence Verifier</h1>
+    <p class="lead">
+      Offline mission preflight CLI for Unitree Go2, B2, and B2-W industrial patrols. Catch polygon geofence exits,
+      exclusion-zone leg intersections, slope/step grade violations, and tight return-to-home battery margins before dispatch.
+    </p>
+
+    <div class="grid">
+      <section class="card">
+        <h2>Polygon Geofence &amp; Exclusions</h2>
+        <p>Checks waypoints and straight-line leg segments against outer site boundaries, concave courtyards, and inner keep-out zones.</p>
+      </section>
+      <section class="card">
+        <h2>Slope &amp; Step Envelopes</h2>
+        <p>Enforces Go2 (30 deg / 0.16 m) and B2/B2-W (45 deg / 0.22-0.20 m) climb limits across every 3D waypoint leg.</p>
+      </section>
+      <section class="card">
+        <h2>RTH Battery Reserve Gate</h2>
+        <p>Estimates mission energy over 3D distance and slope grade so projected end-of-mission SoC stays above the 20% return floor.</p>
+      </section>
+    </div>
+
+    <pre><code>git clone https://github.com/guma-robots/unitree-patrol-waypoint-geofence-verifier.git
+cd unitree-patrol-waypoint-geofence-verifier
+PYTHONPATH=src python -m unitree_geofence_verifier.cli demo
+PYTHONPATH=src python -m unitree_geofence_verifier.cli verify --input examples/substation_b2_patrol_pass.json
+PYTHONPATH=src python -B -m unittest discover -s tests -v</code></pre>
+
+    <div class="links">
+      <a class="btn primary" href="https://github.com/guma-robots/unitree-patrol-waypoint-geofence-verifier">View Source on GitHub</a>
+      <a class="btn" href="https://www.lllrobots.com/studio-demo/">Robots Studio Demo</a>
+      <a class="btn" href="https://www.lllrobots.com/motion-demo/">Motion Studio Demo</a>
+      <a class="btn" href="https://www.lllrobots.com/daq-demo/">DAQ Center Demo</a>
+      <a class="btn" href="https://goomrobot.com/">GUMA Robots</a>
+      <a class="btn" href="https://robsbao.com/">JiFuBao (robsbao.com)</a>
+    </div>
+
+    <footer>
+      Maintained by GUMA Robots Engineering (Shanghai GUMA Robots Co., Ltd. &amp; Guangzhou Xiawa Technology Co., Ltd.) ·
+      <a href="mailto:hi@lllrobots.com">hi@lllrobots.com</a> · <a href="mailto:hello@info.robotandpet.com">hello@info.robotandpet.com</a>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "mission_name": "substation_north_bay_b2w_patrol",
+  "platform_profile": "b2w",
+  "start_battery_pct": 94.0,
+  "site_boundary": [[0.0, 0.0], [120.0, 0.0], [120.0, 80.0], [0.0, 80.0]],
+  "exclusion_zones": [
+    {
+      "name": "switchgear_trench_keepout",
+      "polygon": [[45.0, 25.0], [70.0, 25.0], [70.0, 48.0], [45.0, 48.0]]
+    }
+  ],
+  "waypoints": [
+    {"x": 8.0, "y": 8.0, "z": 0.0},
+    {"x": 38.0, "y": 8.0, "z": 0.14},
+    {"x": 38.0, "y": 62.0, "z": 0.28},
+    {"x": 86.0, "y": 62.0, "z": 0.28},
+    {"x": 86.0, "y": 14.0, "z": 0.12},
+    {"x": 8.0, "y": 8.0, "z": 0.0}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "mission_name": "broken_exclusion_slope_go2_patrol",
+  "platform_profile": "go2",
+  "start_battery_pct": 21.5,
+  "site_boundary": [[0.0, 0.0], [60.0, 0.0], [60.0, 60.0], [0.0, 60.0]],
+  "exclusion_zones": [
+    {
+      "name": "acid_basin_keepout",
+      "polygon": [[20.0, 20.0], [35.0, 20.0], [35.0, 35.0], [20.0, 35.0]]
+    }
+  ],
+  "waypoints": [
+    {"x": 10.0, "y": 28.0, "z": 0.0},
+    {"x": 45.0, "y": 28.0, "z": 0.45},
+    {"x": 46.5, "y": 28.0, "z": 1.85},
+    {"x": 72.0, "y": 28.0, "z": 1.85}
+  ]
+}
